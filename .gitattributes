@@ -1,0 +1,7 @@
+*.bat -text
+*.ps1 -text
+files/** -text
+*.jpg binary
+*.png binary
+*.wav binary
+files/Mods/RaotRifle/raotrifle_r7 binary
