@@ -46,6 +46,12 @@ To remove it, run `RaotRifle\Uninstall.bat` in the game folder.
 
 Works on its own or together with the [RAOT Performance Mod](https://github.com/ReKara12/Raot-Performance-Mod).
 
+## Linux
+
+The mod also works on the native Linux version of RAOT, no Wine or Proton needed.
+Download it from the [Linux branch](https://github.com/ReKara12/Raot-Rifle-mod/tree/linux-branch-of-the-mod) and follow the install steps there.
+Linux and Windows players can play in the same match.
+
 ## Controls
 
 | Key | Action |
