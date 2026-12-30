@@ -10,6 +10,10 @@ namespace RaotRifle
 	// For types whose wrapper cannot be loaded and methods Harmony cannot patch.
 	internal static unsafe class Il2CppRaw
 	{
+#if LINUX
+		private static readonly System.Collections.Generic.List<object> hooks = new System.Collections.Generic.List<object>();
+
+#endif
 		private static IntPtr Find(IntPtr obj, string name, Func<IntPtr, IntPtr> lookup)
 		{
 			for (IntPtr type = IL2CPP.il2cpp_object_get_class(obj); type != IntPtr.Zero; type = IL2CPP.il2cpp_class_get_parent(type))
@@ -57,8 +61,13 @@ namespace RaotRifle
 		{
 			var field = UnhollowerUtils.GetIl2CppMethodInfoPointerFieldForGeneratedMethod(AccessTools.Method(type, method));
 			IntPtr target = *(IntPtr*)(IntPtr)field.GetValue(null);
+#if LINUX
+			hooks.Add(BepInEx.Unity.IL2CPP.Hook.INativeDetour.CreateAndApply(target, detour, out T original));
+			return original;
+#else
 			MelonUtils.NativeHookAttach((IntPtr)(&target), Marshal.GetFunctionPointerForDelegate(detour));
 			return Marshal.GetDelegateForFunctionPointer<T>(target);
+#endif
 		}
 	}
 }

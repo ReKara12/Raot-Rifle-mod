@@ -55,7 +55,11 @@ namespace RaotRifle
 			controller.name = name;
 			foreach (KeyValuePair<string, AnimationClip> pair in clips)
 			{
+#if LINUX
+				controller[pair.Key] = pair.Value;
+#else
 				controller.set_Item(pair.Key, pair.Value);
+#endif
 			}
 			return controller;
 		}

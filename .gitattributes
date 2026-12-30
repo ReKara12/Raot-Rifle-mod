@@ -1,7 +1,6 @@
-*.bat -text
-*.ps1 -text
+*.sh text eol=lf
 files/** -text
 *.jpg binary
 *.png binary
 *.wav binary
-files/Mods/RaotRifle/raotrifle_r7 binary
+files/BepInEx/plugins/RaotRifle/raotrifle_r7 binary

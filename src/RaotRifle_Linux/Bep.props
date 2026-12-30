@@ -1,0 +1,20 @@
+<Project>
+  <!-- BEPINEX_DIR: a folder with BepInEx/ (core, interop) and dotnet/ from the Linux package -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <BepDir Condition="'$(BepDir)' == ''">$(BEPINEX_DIR)</BepDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup><Reference><Private>false</Private></Reference></ItemDefinitionGroup>
+  <ItemGroup>
+    <Reference Include="$(BepDir)\dotnet\System*.dll;$(BepDir)\dotnet\netstandard.dll;$(BepDir)\dotnet\mscorlib.dll;$(BepDir)\dotnet\Microsoft.Win32.Primitives.dll" />
+    <Reference Include="$(BepDir)\BepInEx\core\0Harmony.dll;$(BepDir)\BepInEx\core\BepInEx.*.dll;$(BepDir)\BepInEx\core\Il2CppInterop.*.dll;$(BepDir)\BepInEx\core\Mono.Cecil.dll;$(BepDir)\BepInEx\core\MonoMod.*.dll" />
+  </ItemGroup>
+</Project>

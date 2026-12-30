@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Bep.props" />
+  <PropertyGroup><AssemblyName>RaotRifle.LinuxFix</AssemblyName></PropertyGroup>
+  <ItemGroup><Reference Include="$(BepDir)\BepInEx\core\Iced.dll" /></ItemGroup>
+</Project>

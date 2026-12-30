@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Bep.props" />
+  <PropertyGroup>
+    <AssemblyName>RaotRifle</AssemblyName>
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+    <SharedDir Condition="'$(SharedDir)' == ''">..\..\RaotRifle</SharedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedDir)\*.cs" Exclude="$(SharedDir)\Mod.cs;$(SharedDir)\BoolMarshalFix.cs" LinkBase="Shared" />
+    <Reference Include="$(BepDir)\BepInEx\interop\*.dll" />
+  </ItemGroup>
+</Project>

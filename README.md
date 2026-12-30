@@ -1,6 +1,9 @@
-# RAOT Rifle Mod
+# RAOT Rifle Mod for Linux
 
-A MelonLoader mod that adds a 4th weapon class to RAOT v2.086: a bolt-action rifle with its own model, animations and sounds.
+A BepInEx mod for the native Linux version of RAOT. It adds a 4th weapon class to RAOT v2.086: a bolt-action rifle with its own model, animations and sounds.
+
+No Wine or Proton needed. The rifle, its rules and its network messages are the same as in the Windows version, so Linux and Windows players can play in the same match.
+The Windows version is on the [main branch](https://github.com/ReKara12/Raot-Rifle-mod/tree/main).
 
 Made by **EfendiRe**. Not affiliated with the RAOT team.
 
@@ -33,18 +36,23 @@ Made by **EfendiRe**. Not affiliated with the RAOT team.
 
 ## Install
 
+You need the Linux version of RAOT 2.086 (`raot_2.086_linux.tar.gz` from [itch.io](https://roarkdev.itch.io/raot-build)) and a 64-bit Intel or AMD computer.
+
 1. Close RAOT.
-2. Click **Code → Download ZIP** on this page.
-3. Extract the zip to a new folder (not into the game folder).
-4. Run `Install.bat` from that folder and pick the folder that contains `raot.exe`.
-   If the game is in Program Files, right-click `Install.bat` → Run as administrator.
+2. On this branch click **Code → Download ZIP** and extract it to a new folder (not into the game folder).
+3. Open a terminal in that folder and run:
+   ```
+   sh install.sh
+   ```
+   It looks for the game in your home folder. If it does not find it, give it the folder: `sh install.sh "/path/to/raot 2.086"`
+4. Start the game with `RaotRifle.sh` in the game folder. Starting `raot` itself runs the game without the mod.
 
-It installs MelonLoader 0.5.7 if you don't have it yet.
-The first launch needs internet and takes a few minutes.
-To update, download the new version and run `Install.bat` again.
-To remove it, run `RaotRifle\Uninstall.bat` in the game folder.
+The mod loader and its .NET runtime are included and stay in the game folder. Nothing else has to be installed.
+The first start needs internet and takes about a minute.
+To update, download the new version and run `install.sh` again.
+To remove it, run `RaotRifle/uninstall.sh` in the game folder.
 
-Works on its own or together with the [RAOT Performance Mod](https://github.com/ReKara12/Raot-Performance-Mod).
+**Steam:** Games → Add a Non-Steam Game → Browse → pick `RaotRifle.sh`. Do not force a compatibility tool.
 
 ## Controls
 
@@ -58,21 +66,27 @@ Works on its own or together with the [RAOT Performance Mod](https://github.com/
 ## Playing online
 
 - The rifle works on any server that is hosted with the mod: offline, LAN or online.
+- Linux and Windows players can join each other.
 - Everyone in the match needs the mod. Players without it lose the connection when they see a rifle.
 - On servers hosted without the mod the rifle card is shown as not allowed.
 - Some servers run the host version. It kicks players without the mod or with a version older than v1.1.0, so keep it up to date.
 - Lobby presets saved without the rifle turn it off. Switch it on in Team Settings again.
 
-Questions and bug reports: [Discord](https://discord.gg/ZeZyVCRKsq). Please send `MelonLoader\Latest.log` with a report.
+Questions and bug reports: [Discord](https://discord.gg/ZeZyVCRKsq). Please send `BepInEx/LogOutput.log` and `~/.config/unity3d/RoarkInc/raot/Player.log` with a report.
 
 ## Building
 
-- `src/RaotRifle`: C# (.NET Framework 4.7.2), references the game's MelonLoader 0.5.7 assemblies
+- `src/RaotRifle`: the source shared with the Windows version (C#). Linux-only lines are inside `#if LINUX`.
+- `src/RaotRifle_Linux/Mod`: compiles the shared source for BepInEx 6 and adds the Linux-only hooks
+- `src/RaotRifle_Linux/Fix`: a BepInEx patcher that fixes the loader's crashes in RAOT's Linux version
   ```
-  dotnet build -c Release -p:RaotDir="C:\path\to\RAOT"
+  export BEPINEX_DIR="/path/to/raot 2.086"
+  dotnet build src/RaotRifle_Linux/Fix -c Release
+  dotnet build src/RaotRifle_Linux/Mod -c Release
   ```
-- `Install.bat`, `scripts/`, `files/`: the installer and the files it copies into the game folder
-  (MelonLoader 0.5.7, the mod and its model, animations, icons and sounds). See `THIRD_PARTY_NOTICES.txt`.
+  `BEPINEX_DIR` is a game folder where the mod is installed and was started once, because BepInEx creates the game's libraries on the first start.
+- `install.sh`, `files/`: the installer and the files it copies into the game folder
+  (BepInEx 6, the mod and its model, animations, icons and sounds). See `THIRD_PARTY_NOTICES.txt`.
 
 ## Rights and credit
 
@@ -82,4 +96,4 @@ If you use this mod or any part of it somewhere else (code, model, animations, i
 
 > RAOT Rifle Mod by EfendiRe - https://github.com/ReKara12/Raot-Rifle-mod
 
-This does not cover third-party parts: MelonLoader and the CC0 sound recordings keep their own licenses (see `THIRD_PARTY_NOTICES.txt`), and RAOT belongs to its developers.
+This does not cover third-party parts: BepInEx, .NET and the CC0 sound recordings keep their own licenses (see `THIRD_PARTY_NOTICES.txt`), and RAOT belongs to its developers.

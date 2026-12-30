@@ -195,8 +195,21 @@ namespace RaotRifle
 	// The validator is inlined into this handler, and the message holds a bool Harmony marshals wrong.
 	internal static unsafe class ProjectileRequestHook
 	{
+#if LINUX
+		// Linux passes the 12 byte message in two registers, Windows passes its address.
+		private struct Message
+		{
+			public long First;
+
+			public int Second;
+		}
+
+		[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+		private delegate void Handler(IntPtr module, IntPtr connection, Message message, IntPtr method);
+#else
 		[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
 		private delegate void Handler(IntPtr module, IntPtr connection, MirrorProjectileModule.RequestProjectileMessage* message, IntPtr method);
+#endif
 
 		private static readonly Handler detour = OnRequest;
 
@@ -207,8 +220,14 @@ namespace RaotRifle
 			original = Il2CppRaw.Hook(typeof(MirrorProjectileModule), nameof(MirrorProjectileModule.HandleCreationRequest), detour);
 		}
 
+#if LINUX
+		private static void OnRequest(IntPtr module, IntPtr connection, Message raw, IntPtr method)
+		{
+			var message = (MirrorProjectileModule.RequestProjectileMessage*)&raw;
+#else
 		private static void OnRequest(IntPtr module, IntPtr connection, MirrorProjectileModule.RequestProjectileMessage* message, IntPtr method)
 		{
+#endif
 			try
 			{
 				if (message->type == ProjectileType.ThunderSpear && RifleServer.HandleRequest(new MirrorProjectileModule(module), new NetworkConnection(connection).identity.netId, message->charge))
@@ -220,7 +239,11 @@ namespace RaotRifle
 			{
 				Mod.Log.Error("Rifle request: " + e);
 			}
+#if LINUX
+			original(module, connection, raw, method);
+#else
 			original(module, connection, message, method);
+#endif
 		}
 	}
 }

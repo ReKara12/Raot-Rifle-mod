@@ -327,10 +327,12 @@ namespace RaotRifle
 		}
 	}
 
+#if !LINUX
 	[HarmonyPatch(typeof(WeaponSelectionManager), nameof(WeaponSelectionManager.IsValidForTeam))]
+#endif
 	internal static class Patch_IsValidForTeam
 	{
-		private static bool Prefix(MilitaryRegiment team, WeaponType weapon, ref bool __result)
+		internal static bool Prefix(MilitaryRegiment team, WeaponType weapon, ref bool __result)
 		{
 			if (!Rifle.Is(weapon))
 			{
@@ -342,10 +344,12 @@ namespace RaotRifle
 	}
 
 	// The game picks from an empty list when only the rifle is allowed.
+#if !LINUX
 	[HarmonyPatch(typeof(WeaponSelectionManager), nameof(WeaponSelectionManager.AutoSelectForTeam))]
+#endif
 	internal static class Patch_AutoSelectForTeam
 	{
-		private static bool Prefix(MilitaryRegiment team, ref WeaponType __result)
+		internal static bool Prefix(MilitaryRegiment team, ref WeaponType __result)
 		{
 			if (!RifleTeams.AllowsRifle(team, false, true))
 			{
