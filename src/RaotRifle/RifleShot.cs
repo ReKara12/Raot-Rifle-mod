@@ -1,6 +1,7 @@
 // this mod is made by EfendiRe
 using System.Collections;
 using AoTGameEngine.Input;
+using AoTNetworking.Clients;
 using AoTNetworking;
 using AoTNetworking.Game.Projectiles;
 using AoTNetworking.Modules;
@@ -86,7 +87,17 @@ namespace RaotRifle
 				r.enabled = false;
 			}
 			RifleShot.OnBulletSpawned(__instance);
-			RifleVisuals.PlayShot(__instance.OwnerClient, new Ray(__instance.transform.position, __instance.transform.forward));
+			MirrorClientObject shooter = __instance.OwnerClient;
+			Ray bullet = new Ray(__instance.transform.position, __instance.transform.forward);
+			RifleRig rig = shooter.Player.IsActive ? RifleRig.Of(Rifle.CharacterOf(shooter)) : null;
+			if (rig != null)
+			{
+				rig.ShowShot(shooter, bullet);
+			}
+			else
+			{
+				RifleVisuals.PlayShot(shooter, bullet);
+			}
 			return false;
 		}
 	}

@@ -9,7 +9,7 @@ namespace RaotRifle
 	// Tells the server this player's version inside a weapon request. The unmodded game ignores unknown weapon numbers.
 	internal static partial class RifleVersion
 	{
-		public const string Text = "1.1.0";
+		public const string Text = "1.1.1";
 
 		// Raise it when players have to update; the host build turns lower numbers away.
 		public const int Number = 1;

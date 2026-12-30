@@ -5,7 +5,7 @@ param(
     [switch]$Unattended
 )
 $ErrorActionPreference = 'Stop'
-$Version = '1.1.0'
+$Version = '1.1.1'
 $PkgRoot = Split-Path -Parent $PSScriptRoot
 $Payload = Join-Path $PkgRoot 'files'
 $ModFiles = @('Mods\RaotRifle.dll', 'Mods\RaotRifle\rifle_color.png', 'Mods\RaotRifle\rifle_portrait.png', 'Mods\RaotRifle\raotrifle_r7', 'Mods\RaotRifle\rifle_kill.png', 'Mods\RaotRifle\rifle_parry.png', 'Mods\RaotRifle\rifle_glint.png', 'Mods\RaotRifle\rifle_shot.wav', 'Mods\RaotRifle\rifle_bolt.wav', 'RaotRifle\Uninstall.bat', 'RaotRifle\uninstall.ps1')

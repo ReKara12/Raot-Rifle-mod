@@ -215,6 +215,24 @@ namespace RaotRifle
 		}
 	}
 
+	// The game looks for the aim point only within hook range, a third of the rifle's.
+	[HarmonyPatch(typeof(HooksManager), nameof(HooksManager.LateUpdate))]
+	internal static class Patch_AimPoint
+	{
+		private static void Postfix(HooksManager __instance)
+		{
+			PlayerMain main = __instance.Main;
+			if (!Rifle.Is(main) || main.Data.StateData.CameraLookAtPoint != Vector3.zero)
+			{
+				return;
+			}
+			Vector3 origin = main.Camera.CameraTargetPosition;
+			Vector3 forward = main.PlayerCamera.forward;
+			Vector3 point = __instance.GetViewHitPosition(origin, forward, RifleTuning.Range);
+			main.Data.StateData.CameraLookAtPoint = (point != Vector3.zero) ? point : origin + forward * (RifleTuning.Range * 0.9f);
+		}
+	}
+
 	[HarmonyPatch(typeof(ApgGunPoise), nameof(ApgGunPoise.CanPoise))]
 	internal static class Patch_CanPoise
 	{
@@ -263,6 +281,20 @@ namespace RaotRifle
 			}
 			__result = RifleVisuals.GetShotRay(character);
 			return false;
+		}
+	}
+
+	// RifleLook already turns the spine and head; the game's head look would turn the rifle past the target.
+	[HarmonyPatch(typeof(CharacterIKController), nameof(CharacterIKController.UpdateHeadLook))]
+	internal static class Patch_UpdateHeadLook
+	{
+		private static void Postfix(CharacterIKController __instance, ref bool __result)
+		{
+			CharacterObject character = __instance.character;
+			if (__result && !__instance.FlareAimActive && Rifle.Is(character) && Rifle.InHands(character.Data.StateData))
+			{
+				__result = false;
+			}
 		}
 	}
 

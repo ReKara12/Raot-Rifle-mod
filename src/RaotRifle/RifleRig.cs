@@ -4,6 +4,7 @@ using AoTGameEngine.Character;
 using Player.DataContainers;
 using Player.HoldableItems;
 using UnhollowerBaseLib.Attributes;
+using AoTNetworking.Clients;
 using UnityEngine;
 
 namespace RaotRifle
@@ -44,6 +45,14 @@ namespace RaotRifle
 
 		private Transform muzzle;
 
+		private Vector3 muzzleOnBody;
+
+		private bool muzzleKnown;
+
+		private MirrorClientObject shooter;
+
+		private Ray shot;
+
 		private Transform bolt;
 
 		private Transform enBloc;
@@ -82,7 +91,8 @@ namespace RaotRifle
 
 		public bool ReadyToFire => animator == null || animator.ReadyToFire;
 
-		public Vector3 MuzzlePosition => (muzzle != null) ? muzzle.position : base.transform.position;
+		// Shots arrive between the animator and LateUpdate, when the rifle is not turned to the camera yet.
+		public Vector3 MuzzlePosition => muzzleKnown ? character.transform.TransformPoint(muzzleOnBody) : base.transform.position;
 
 		private bool Loaded => Mathf.Max(item.CurrentDurability.L, item.CurrentDurability.R) > 0;
 
@@ -222,6 +232,14 @@ namespace RaotRifle
 			}
 		}
 
+		// Shown after this frame's pose, so the flash starts at the muzzle.
+		[HideFromIl2Cpp]
+		public void ShowShot(MirrorClientObject client, Ray bullet)
+		{
+			shooter = client;
+			shot = bullet;
+		}
+
 		[HideFromIl2Cpp]
 		public void OnShot()
 		{
@@ -263,11 +281,18 @@ namespace RaotRifle
 				PlaceSlung();
 				DevPose();
 				look.Follow(animator.ShowsReady, animator.ShowsAim);
+				muzzleOnBody = character.transform.InverseTransformPoint(muzzle.position);
+				muzzleKnown = true;
 				RememberHand();
 				UpdateAction();
 				UpdateSpareClips();
 				PlayReloadSound();
 				glint?.Tick(MuzzlePosition);
+			}
+			if (shooter != null)
+			{
+				RifleVisuals.PlayShot(shooter, shot);
+				shooter = null;
 			}
 			sling?.Tick(parts[0].SlungPosition);
 		}
